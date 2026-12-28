@@ -8,6 +8,7 @@ assert.equal(home.status, 307, "The homepage should open the Taurus profile");
 assert.equal(new URL(home.headers.get("location"), base).pathname, "/player/Taurus");
 
 const profiles = [
+  { path: "/player/JunGe/", handle: "JunGe", name: "彭子骏", team: "AG Young" },
   { path: "/player/Taurus/", handle: "Taurus", name: "曹铠瑞", team: "AG Young" },
   { path: "/player/Ivring/", handle: "Ivring", name: "周柯烨", team: "AG Young" },
   { path: "/player/Finally/", handle: "Finally", name: "江牧聪", team: "AG Young" },
@@ -22,6 +23,9 @@ for (const profile of profiles) {
   const response = await fetch(new URL(profile.path, base));
   assert.equal(response.status, 200, `${profile.path} should be accessible`);
   const html = await response.text();
+  if (profile.handle === "JunGe") {
+    assert.doesNotMatch(html, /<img\b[^>]*alt="JunGe"/, "JunGe's portrait must remain blank");
+  }
   for (const text of [profile.handle, profile.name, profile.team]) {
     assert.ok(html.includes(text), `${profile.path} is missing ${text}`);
   }

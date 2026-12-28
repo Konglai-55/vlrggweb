@@ -8,7 +8,7 @@ const ASSET_ROOT =
 
 type PlayerProfileHeaderProps = {
   assetRoot?: string;
-  avatarImage?: string;
+  avatarImage?: string | null;
   avatarSrc?: string;
   avatarPosition?: "center" | "top" | "upper-body" | "framed-portrait";
   playerHandle?: string;
@@ -29,15 +29,17 @@ export function PlayerProfileHeader({
     <section className={styles.profileShell} aria-labelledby="player-name">
       <div className={styles.identity}>
         <div className={styles.avatar}>
-          <Image
-            className={`${styles.avatarImage} ${avatarPosition === "top" ? styles.avatarTop : ""} ${avatarPosition === "upper-body" ? styles.avatarUpperBody : ""} ${avatarPosition === "framed-portrait" ? styles.avatarFramedPortrait : ""}`}
-            src={avatarSrc ?? `${assetRoot}/${avatarImage}`}
-            unoptimized={Boolean(avatarSrc)}
-            alt={playerHandle}
-            width={120}
-            height={120}
-            priority
-          />
+          {avatarImage !== null && (
+            <Image
+              className={`${styles.avatarImage} ${avatarPosition === "top" ? styles.avatarTop : ""} ${avatarPosition === "upper-body" ? styles.avatarUpperBody : ""} ${avatarPosition === "framed-portrait" ? styles.avatarFramedPortrait : ""}`}
+              src={avatarSrc ?? `${assetRoot}/${avatarImage}`}
+              unoptimized={Boolean(avatarSrc)}
+              alt={playerHandle}
+              width={120}
+              height={120}
+              priority
+            />
+          )}
         </div>
 
         <div className={styles.playerDetails}>

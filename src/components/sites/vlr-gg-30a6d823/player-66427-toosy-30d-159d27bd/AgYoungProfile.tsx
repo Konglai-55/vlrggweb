@@ -10,7 +10,7 @@ const ASSET_ROOT = "/sites/vlr-gg-30a6d823/player-ivring";
 type Player = {
   handle: string;
   name: string;
-  portrait: string;
+  portrait: string | null;
 };
 
 export function agYoungMetadata({ handle, name }: Player): Metadata {
@@ -22,7 +22,7 @@ export function agYoungMetadata({ handle, name }: Player): Metadata {
 }
 
 export function AgYoungProfile({ handle, name, portrait }: Player) {
-  const avatar = portrait.startsWith("/") ? { avatarSrc: portrait } : { avatarImage: portrait };
+  const avatar = portrait?.startsWith("/") ? { avatarSrc: portrait } : { avatarImage: portrait };
 
   return (
     <>
